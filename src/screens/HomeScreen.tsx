@@ -38,7 +38,7 @@ export default function HomeScreen({ onProductPress, onNavigate }: Props) {
           <TouchableOpacity
         style={styles.iconButton}
         onPress={() => onNavigate?.('Cart')}>
-      <Ionicons name="bag-outline" size={22} color="#33291F" />
+      <Ionicons name="cart-outline" size={22} color="#33291F" />
 </TouchableOpacity>
         </View>
       </View>

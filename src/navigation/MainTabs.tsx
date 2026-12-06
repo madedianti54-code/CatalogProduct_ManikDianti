@@ -18,6 +18,12 @@ const tabs: Record<string, { icon: string; activeIcon: string }> = {
   Profile: { icon: 'person-outline', activeIcon: 'person' },
 };
 
+// Menyembunyikan tab dari tab bar tanpa menyisakan ruang kosong
+const hiddenTab = {
+  tabBarButton: () => null,
+  tabBarItemStyle: { display: 'none' as const },
+};
+
 export default function MainTabs() {
   return (
     <Tab.Navigator
@@ -49,8 +55,11 @@ export default function MainTabs() {
       </Tab.Screen>
 
       <Tab.Screen name="Shop" component={ShopScreen} />
-      <Tab.Screen name="Routine" component={RoutineScreen} />
-      <Tab.Screen name="Wishlist" component={WishlistScreen} />
+
+      {/* Tersembunyi dari tab bar, tetap bisa dibuka dari Home dan Profile */}
+      <Tab.Screen name="Routine" component={RoutineScreen} options={hiddenTab} />
+      <Tab.Screen name="Wishlist" component={WishlistScreen} options={hiddenTab} />
+
       <Tab.Screen name="Cart" component={CartScreen} />
 
       <Tab.Screen name="Profile">
