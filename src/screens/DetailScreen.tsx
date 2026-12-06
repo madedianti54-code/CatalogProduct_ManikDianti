@@ -1,26 +1,12 @@
-import {
-  View,
-  Text,
-  TouchableOpacity,
-  Alert,
-  StyleSheet,
-  Image,
-} from 'react-native';
+import {View,Text,TouchableOpacity,Alert, StyleSheet,Image,} from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import { useCart } from './CartContext';
+import { getImage } from '../Data/images';
 
 export default function DetailScreen({ route, navigation }: any) {
   const { product } = route.params;
+  const productImage = product.image ?? route.params.image ?? getImage(product.name);
   const { addToCart } = useCart();
-
-  const rawPrice = product.price ?? product.harga ?? 0;
-
-  const numericPrice =
-    typeof rawPrice === 'number'
-      ? rawPrice
-      : Number(String(rawPrice).replace(/[^\d]/g, ''));
-
-  const productName = product.name ?? product.nama ?? 'Produk';
 
   return (
     <View style={styles.container}>
@@ -43,7 +29,7 @@ export default function DetailScreen({ route, navigation }: any) {
       >
         {product.image ? (
           <Image
-            source={product.image}
+            source={productImage}
             style={styles.productImage}
             resizeMode="cover"
           />
@@ -57,32 +43,24 @@ export default function DetailScreen({ route, navigation }: any) {
       </View>
 
       <Text style={styles.category}>
-        {product.category ?? product.kategori ?? 'Skincare'}
-      </Text>
+  {product.category ?? product.kategori}
+</Text>
 
-      <Text style={styles.name}>
-        {productName}
-      </Text>
+<Text style={styles.name}>
+  {product.name ?? product.nama}
+</Text>
 
-      <Text style={styles.price}>
-        Rp {numericPrice.toLocaleString('id-ID')}
-      </Text>
-
-      <Text style={styles.desc}>
-        {product.description ?? product.subtitle ?? ''}
-      </Text>
-
+<Text style={styles.price}>
+  Rp {Number(product.price ?? product.harga).toLocaleString('id-ID')}
+</Text>
       <View style={styles.spacer} />
 
       <TouchableOpacity
         style={styles.button}
         onPress={() => {
-          addToCart(product);
-          Alert.alert(
-            'Berhasil',
-            `${productName} ditambahkan ke keranjang`
-          );
-        }}
+        addToCart(product);
+         navigation.navigate('Main', { screen: 'Cart' });
+          }}
       >
         <Ionicons
           name="bag-add-outline"
